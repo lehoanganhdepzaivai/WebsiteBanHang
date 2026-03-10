@@ -1,0 +1,26 @@
+﻿@model WebsiteBanHang.Models.Product
+
+<h2>Product Details</h2>
+
+<div>
+    <h4>Name: @Model.Name</h4>
+    <h4>Price: @Model.Price</h4>
+    <h4>Description: @Model.Description</h4>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <div>
+        <img src="@Model.ImageUrl" alt="Product Image" width="250" />
+    </div>
+}
+
+@if (Model.ImageUrls != null)
+{
+    foreach (var imageUrl in Model.ImageUrls)
+    {
+        <img src="@imageUrl" alt="Product Image" width="150" style="margin:5px;" />
+    }
+}
+
+<a asp-action="Index">Back to List</a>
